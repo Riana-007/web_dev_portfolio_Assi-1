@@ -1,281 +1,418 @@
-/* Reset style */
-*{
+/* Custom Variables */
+:root {
+    --primary-color: #fd6e0a;
+    --primary-hover: #e05d00;
+    --bg-light: #fff8f3;
+    --bg-hero: #fff2ea;
+    --text-dark: #181818;
+    --text-muted: #555555;
+    --border-color: #e6e6e6;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --transition: all 0.3s ease;
+}
+
+/* Reset & Global Styles */
+* {
     padding: 0;
     margin: 0;
+    box-sizing: border-box;
     font-family: "Open Sans", sans-serif;
 }
 
-img{
+body {
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: #ffffff;
+}
+
+img {
     max-width: 100%;
+    height: auto;
+    display: block;
 }
 
-/* Common button(ধরি,btn) style */
-.common_btn{
-    background-color: #fd6e0aFF;
-    padding: 6px 8px;
-    border-radius: 12px;
-    font-weight: bold;
+/* Container */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Typography Helpers */
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+/* Buttons */
+.common-btn {
+    background-color: var(--primary-color);
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
     font-size: 15px;
-    color: white;
-    border: none; /*boarder e 4pash er kalo border soriye dilam => aesthetic*/
+    color: #ffffff;
+    border: none;
     cursor: pointer;
+    transition: var(--transition);
 }
 
-/* Another button with white bg, orange text */
-.outline_btn{
-    background-color: whitesmoke;
-    padding: 6px 8px;
-    border-radius: 12px;
-    font-weight: bold;
+.common-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.outline-btn {
+    background-color: transparent;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
     font-size: 15px;
-    color: #fd6e0aFF;
-    border: 1px solid #fd6e0aFF; /*boarder e 4pash er kalo border soriye dilam => aesthetic*/
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
     cursor: pointer;
+    transition: var(--transition);
 }
 
-/* .container{} e eta likhe deway alada kore sobgulate r lekha lagbe na */
-.container{
-    max-width: 1200px;
-    margin: auto;
+.outline-btn:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    transform: translateY(-2px);
 }
 
-/* mod 5.3 --> 3:30 */
-/* header{
-    background-color: bisque;
-} */
+/* Header & Nav */
+.header {
+    background-color: var(--bg-hero);
+}
 
-nav{
+.nav-container {
     display: flex;
     justify-content: space-between;
-
-    /* [Standard procedure] => left-right side e ekta gap create korbo */
-    max-width: 1200px;
-    margin: auto;
-    padding: 12px 0;
+    align-items: center;
+    padding: 20px 20px;
 }
 
-.logo{
-    font-weight: bold;
-    font-size: 20px;
-}
-.logo-r{
-    color: #fd6e0aFF;
+.logo {
+    font-weight: 800;
+    font-size: 28px;
 }
 
-ul{
-    /* element 3 pasapasi hoye jay */
+.logo-r {
+    color: var(--primary-color);
+}
+
+.nav-links {
     display: flex;
-    justify-content: space-between; /*Horizontally / row wise er direction control er jonno*/
-    gap: 10px;
-    align-items: center; /*Vertically / up-down wise er direction control er jonno*/
-
-    /* ul er bullet gullu soranor jonno */
+    gap: 30px;
+    align-items: center;
     list-style: none;
 }
 
-ul li a{
-    /* link er nicher blue underline remove kore */
+.nav-links a {
     text-decoration: none;
-    
+    color: var(--text-dark);
+    font-weight: 600;
+    transition: var(--transition);
 }
 
-/* Hero section style START!!!*/
-.hero-parent{
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: var(--bg-hero);
+    padding: 60px 0;
+}
+
+.hero-parent {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 40px;
 }
 
-.hero-left-p_1{
-    font-size: 30px;
+.hero-left {
+    flex: 1;
+}
+
+.hero-subtitle {
+    font-size: 28px;
     font-weight: 600;
+    color: var(--text-muted);
 }
 
-/*nested selector ---> .hero-left h2*/
-.hero-left h2{
-    font-weight: bold;
-    font-size: 65px;
-    margin-bottom: 12px;
+.hero-title {
+    font-size: 56px;
+    font-weight: 800;
+    margin: 10px 0 15px 0;
+    line-height: 1.1;
 }
 
-.hero-left-btn-parent{
-    margin-top: 20px;
+.hero-description {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 25px;
 }
 
-.hero-parent-root{
-    background-color: rgb(255, 242, 234);
+.hero-btn-group {
+    display: flex;
+    gap: 15px;
 }
-/* Hero section style END!!!*/
 
-/* 2 tar kaj baki ase */
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
 
-/* Amazing work section style START*/
-.my-amazing-parent{
+.hero-right img {
+    max-width: 80%;
+}
+
+/* About Section */
+.about-parent {
+    background-color: var(--bg-light);
+    margin: 80px auto;
+    border-radius: var(--radius-md);
+    padding: 60px 40px;
     text-align: center;
 }
-.gallery{
-    margin-top: 20px;
-    gap: 12px;
+
+.about-description {
+    color: var(--text-muted);
+    max-width: 850px;
+    margin: 0 auto 40px auto;
+}
+
+.about-box-parent {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 250px;
-
-    /*VVI*/
-    grid-template-areas: 
-    "one two three" 
-    "four two six"
-    "four five six"
-}
-.gallery img{
-    height: 100%;
-    width: 100%;
-    
-    object-fit: cover; /*To fix aspect retio of img*/
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
-.box-1{
-    grid-area: one;
-}
-.box-2{
-    grid-area: two;
-}
-.box-3{
-    grid-area: three;
-}
-.box-4{
-    grid-area: four;
-}
-.box-5{
-    grid-area: five;
-}
-.box-6{
-    grid-area: six;
-}
-/* Amazing work section style END!!!*/
-
-
-/* Footer START!!! */
-footer{
-    margin-top: 100px;
-    padding: 70px 60px;
-
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 60px;
-
-    background: #FFF5EE;
-    border-radius: 20px;
-
-    align-items: start;
-
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+.about-box-parent .box {
+    background-color: #ffffff;
+    padding: 20px 15px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
+.box-label {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
 
-/* Left side */
-.footer-left h2,
-footer h2{
-    font-size: 32px;
+.box-value {
+    font-size: 16px;
     font-weight: 700;
-    color: #181818;
+}
+
+/* What I Do Section */
+.what-i-do-parent {
+    margin: 80px auto;
+}
+
+.what-i-do-card-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.what-i-do-card {
+    border: 1px solid var(--border-color);
+    padding: 30px 20px;
+    border-radius: var(--radius-md);
+    background-color: #ffffff;
+    transition: var(--transition);
+}
+
+.what-i-do-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 20px rgba(253, 110, 10, 0.1);
+    transform: translateY(-5px);
+}
+
+.what-i-do-card img {
+    width: 50px;
+    height: 50px;
     margin-bottom: 20px;
 }
 
-.footer-left p{
-    color: #555;
-    line-height: 1.8;
-    max-width: 500px;
+.what-i-do-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.what-i-do-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* Gallery Section */
+.my-amazing-parent {
+    margin: 80px auto;
+}
+
+.gallery {
+    margin-top: 30px;
+    gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 240px;
+    grid-template-areas:
+        "one two three"
+        "four two six"
+        "four five six";
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.box-1 { grid-area: one; }
+.box-2 { grid-area: two; }
+.box-3 { grid-area: three; }
+.box-4 { grid-area: four; }
+.box-5 { grid-area: five; }
+.box-6 { grid-area: six; }
+
+/* Footer */
+footer.footer-container {
+    margin-top: 100px;
+    margin-bottom: 50px;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    background: var(--bg-light);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.footer-left h2,
+.footer-right h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.footer-left p {
+    color: var(--text-muted);
     margin-bottom: 30px;
 }
 
-
-/* Icon styling START!! */
-.footer-icon-parent{
+.footer-icon-parent {
     display: flex;
-    gap: 18px;
+    gap: 15px;
 }
 
-.footer-icon-parent span{
+.footer-icon-parent a {
+    text-decoration: none;
+}
+
+.footer-icon-parent span {
     width: 45px;
     height: 45px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
-    background: white;
-    color: #fd6e0a;
-
+    background: #ffffff;
+    color: var(--primary-color);
     border-radius: 50%;
-
-    font-size: 20px;
-    cursor: pointer;
-
-    transition: all 0.3s ease;
-
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    font-size: 18px;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
-.footer-icon-parent span:hover{
-    transform: translateY(-5px);
-    background: #fd6e0a;
-    color: white;
+.footer-icon-parent span:hover {
+    transform: translateY(-3px);
+    background: var(--primary-color);
+    color: #ffffff;
 }
-/* Icon styling END!! */
 
-
-/* Form styling START!!*/
-footer form{
+.contact-form {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-footer form input,
-footer form textarea{
+.contact-form input,
+.contact-form textarea {
     width: 100%;
-
     padding: 14px 18px;
-
-    border: 1px solid #e6e6e6;
-    border-radius: 12px;
-
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
     font-size: 15px;
-
     outline: none;
-
-    transition: all 0.3s ease;
+    transition: var(--transition);
+    background-color: #ffffff;
 }
 
-footer form input:focus,
-footer form textarea:focus{
-    border-color: #fd6e0a;
-    box-shadow: 0 0 0 4px rgba(253,110,10,0.15);
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(253, 110, 10, 0.15);
 }
 
-footer textarea{
+.contact-form textarea {
     resize: none;
 }
-/* Form styling END!! */
 
-/* Submit Button */
-footer form button{
-    width: fit-content;
-    margin-top: 10px;
+/* Responsive Media Queries */
+@media screen and (max-width: 992px) {
+    .about-box-parent,
+    .what-i-do-card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-
-/* To make it responsive */
-@media screen and (max-width: 768px){
-
-    footer{
-        grid-template-columns: 1fr;
-        padding: 40px 25px;
-        gap: 40px;
+@media screen and (max-width: 768px) {
+    .hero-parent {
+        flex-direction: column-reverse;
+        text-align: center;
     }
 
-    .footer-left,
-    footer form{
-        width: 100%;
+    .hero-btn-group {
+        justify-content: center;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        grid-template-areas: none;
+        grid-auto-rows: 200px;
+    }
+    
+    .box-1, .box-2, .box-3, .box-4, .box-5, .box-6 {
+        grid-area: auto;
+    }
+
+    footer.footer-container {
+        grid-template-columns: 1fr;
+        padding: 40px 25px;
     }
 }
